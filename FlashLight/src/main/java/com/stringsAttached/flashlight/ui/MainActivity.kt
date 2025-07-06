@@ -117,7 +117,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
         val intent = Intent(this.application, TorchService::class.java)
-        this.startService(intent)
+        ContextCompat.startForegroundService(this, intent)
 
         val isFlashAvailable = applicationContext.packageManager
             .hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)

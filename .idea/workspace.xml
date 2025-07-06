@@ -21,15 +21,8 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0a6c01d5-a257-4988-a410-0e0023ae9b7a" name="Changes" comment="code : added notification">
-      <change afterPath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/services/FlashlightBroadCaster.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/services/TorchService.kt" afterDir="false" />
+    <list default="true" id="0a6c01d5-a257-4988-a410-0e0023ae9b7a" name="Changes" comment="code : update version">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FlashLight/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/FlashLight/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FlashLight/proguard-rules.pro" beforeDir="false" afterPath="$PROJECT_DIR$/FlashLight/proguard-rules.pro" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FlashLight/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/FlashLight/src/main/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/ui/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/ui/MainActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/ui/SplashActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/FlashLight/src/main/java/com/stringsAttached/flashlight/ui/SplashActivity.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,14 +51,28 @@
     <option name="KEY_STORE_PATH" value="$USER_HOME$/Documents/PlayStoreKeys/Flashlight.jks" />
     <option name="KEY_ALIAS" value="flashlight" />
     <option name="REMEMBER_PASSWORDS" value="true" />
-    <option name="BUILD_TARGET_KEY" value="apk" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "kkrishna00"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/kkrishna00/flashlight.git",
+    "accountId": "ab960b6c-e636-4583-8e3b-daf2c2e7c578"
+  }
+}]]></component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4
+}]]></component>
   <component name="ProjectId" id="2SIQwxE43Hg8bDnQEh5M5q1HDJq" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -83,11 +90,15 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "android-custom-view/Users/KumarKrishna/.gradle/caches/modules-2/files-2.1/androidx.constraintlayout/constraintlayout/2.1.4/27e12209e529970f69bc817f349c247ef238fae7/constraintlayout-2.1.4-sources.jar!/androidx/constraintlayout/utils/widget/ImageFilterView.java_SELECTED": "ImageFilterView",
+    "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "com.google.services.firebase.aqiPopupShown": "true",
-    "git-widget-placeholder": "main"
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/kumar.krishna/AndroidStudioProjects/flashlight"
   },
   "keyToStringList": {
     "ExportApk.BuildVariants": [
@@ -313,7 +324,23 @@
       <option name="project" value="LOCAL" />
       <updated>1747514265221</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="code : fixed notification">
+      <option name="closed" value="true" />
+      <created>1747843715349</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1747843715349</updated>
+    </task>
+    <task id="LOCAL-00009" summary="code : update version">
+      <option name="closed" value="true" />
+      <created>1747844235477</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1747844235477</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -333,19 +360,21 @@
     <MESSAGE value="code : fix flashlight sync issue" />
     <MESSAGE value="code : upgrade version" />
     <MESSAGE value="code : added notification" />
-    <option name="LAST_COMMIT_MESSAGE" value="code : added notification" />
+    <MESSAGE value="code : fixed notification" />
+    <MESSAGE value="code : update version" />
+    <option name="LAST_COMMIT_MESSAGE" value="code : update version" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
       <map>
         <entry key="com.stringsAttached.flashlight">
           <value>
-            <CheckInfo lastCheckTimestamp="1747514861508" />
+            <CheckInfo lastCheckTimestamp="1747851123678" />
           </value>
         </entry>
         <entry key="com.stringsAttached.flashlight.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1747514861507" />
+            <CheckInfo lastCheckTimestamp="1747851123678" />
           </value>
         </entry>
       </map>
