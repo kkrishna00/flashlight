@@ -12,8 +12,8 @@ android {
         applicationId "com.stringsAttached.flashlight"
         minSdk 24
         targetSdk 35
-        versionCode 6
-        versionName "3.0.0"
+        versionCode 8
+        versionName "3.1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
