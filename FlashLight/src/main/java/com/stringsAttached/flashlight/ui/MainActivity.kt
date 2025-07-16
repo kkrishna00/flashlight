@@ -37,7 +37,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setupUI()
         setupAd()
-        setupAd2()
     }
 
     private fun setupAd2() {
