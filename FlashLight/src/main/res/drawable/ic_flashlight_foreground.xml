@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Electric Cyan Glowing Light Beams -->
+    <path
+        android:pathData="M54,18 L28,48 L80,48 Z"
+        android:fillColor="#3300E5FF" />
+    <path
+        android:pathData="M54,24 L36,48 L72,48 Z"
+        android:fillColor="#6600E5FF" />
+
+    <!-- Torch Head Lens -->
+    <path
+        android:pathData="M36,48 H72 L64,58 H44 Z"
+        android:fillColor="#00E5FF" />
+
+    <!-- Torch Lens Core Glow -->
+    <path
+        android:pathData="M40,48 H68 L62,52 H46 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Torch Body Handle -->
+    <path
+        android:pathData="M46,58 H62 L60,86 H48 Z"
+        android:fillColor="#1E293B"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Power Switch Accent -->
+    <path
+        android:pathData="M51,68 H57 V74 H51 Z"
+        android:fillColor="#00E5FF" />
+</vector>
