@@ -1,4 +1,21 @@
-/FlashLight/build/
+# Android & Gradle Build Files
+*.iml
+.gradle/
 /.gradle/
-/.idea/
 /build/
+/FlashLight/build/
+.idea/
+/.idea/
+.DS_Store
+*.ds_store
+*.ap_
+*.apk
+*.aab
+*.dex
+*.class
+local.properties
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.log
