@@ -5,33 +5,33 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Electric Cyan Glowing Light Beams -->
+    <!-- Glowing Light Beams (Safely centered within inner zone) -->
     <path
-        android:pathData="M54,18 L28,48 L80,48 Z"
+        android:pathData="M54,26 L36,46 L72,46 Z"
         android:fillColor="#3300E5FF" />
     <path
-        android:pathData="M54,24 L36,48 L72,48 Z"
-        android:fillColor="#6600E5FF" />
+        android:pathData="M54,30 L42,46 L66,46 Z"
+        android:fillColor="#8000E5FF" />
 
     <!-- Torch Head Lens -->
     <path
-        android:pathData="M36,48 H72 L64,58 H44 Z"
+        android:pathData="M40,46 H68 L62,54 H46 Z"
         android:fillColor="#00E5FF" />
 
-    <!-- Torch Lens Core Glow -->
+    <!-- White Core Lens Glow -->
     <path
-        android:pathData="M40,48 H68 L62,52 H46 Z"
+        android:pathData="M43,46 H65 L60,49 H48 Z"
         android:fillColor="#FFFFFF" />
 
-    <!-- Torch Body Handle -->
+    <!-- Torch Metallic Handle -->
     <path
-        android:pathData="M46,58 H62 L60,86 H48 Z"
-        android:fillColor="#1E293B"
+        android:pathData="M46,54 H62 L60,78 H48 Z"
+        android:fillColor="#1F293D"
         android:strokeColor="#00E5FF"
         android:strokeWidth="1.5" />
 
     <!-- Power Switch Accent -->
     <path
-        android:pathData="M51,68 H57 V74 H51 Z"
+        android:pathData="M51,62 H57 V67 H51 Z"
         android:fillColor="#00E5FF" />
 </vector>
