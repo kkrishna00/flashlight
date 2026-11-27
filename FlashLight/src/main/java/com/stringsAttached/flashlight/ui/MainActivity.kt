@@ -53,6 +53,7 @@ import androidx.compose.material.icons.filled.BatteryFull
 import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Sos
@@ -61,11 +62,13 @@ import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -91,6 +94,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -188,6 +192,7 @@ fun FlashlightMainScreen() {
     var batteryLevel by remember { mutableIntStateOf(100) }
     var isCharging by remember { mutableStateOf(false) }
     var isScreenExpanded by remember { mutableStateOf(false) }
+    var showInfoSheet by remember { mutableStateOf(false) }
 
     // Register battery monitor
     DisposableEffect(context) {
@@ -239,6 +244,7 @@ fun FlashlightMainScreen() {
                     isCharging = isCharging,
                     isHapticEnabled = state.isHapticEnabled,
                     onToggleHaptic = { FlashlightController.toggleHaptic() },
+                    onShowInfo = { showInfoSheet = true },
                     modifier = Modifier.statusBarsPadding()
                 )
             },
@@ -304,6 +310,11 @@ fun FlashlightMainScreen() {
                 onDismiss = { isScreenExpanded = false }
             )
         }
+
+        // Controls & Icon Guide Info Bottom Sheet
+        if (showInfoSheet) {
+            AppInfoBottomSheet(onDismiss = { showInfoSheet = false })
+        }
     }
 }
 
@@ -313,6 +324,7 @@ fun TopAppBarSection(
     isCharging: Boolean,
     isHapticEnabled: Boolean,
     onToggleHaptic: () -> Unit,
+    onShowInfo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -383,6 +395,25 @@ fun TopAppBarSection(
                     imageVector = Icons.Default.Vibration,
                     contentDescription = "Haptic Feedback",
                     tint = if (isHapticEnabled) CyanGlow else TextMuted,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            // Info Guide Button
+            IconButton(
+                onClick = onShowInfo,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(DarkSurface)
+                    .border(1.dp, CyanGlow.copy(alpha = 0.5f), CircleShape)
+                    .size(38.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = "App Guide",
+                    tint = CyanGlow,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -971,6 +1002,156 @@ fun FullScreenLightOverlay(
                 text = "Tap Anywhere to Exit Soft Light Screen",
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                 color = Color.White
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppInfoBottomSheet(
+    onDismiss: () -> Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = DarkSurface,
+        scrimColor = Color.Black.copy(alpha = 0.6f),
+        dragHandle = {
+            Box(
+                modifier = Modifier
+                    .padding(vertical = 10.dp)
+                    .size(width = 40.dp, height = 4.dp)
+                    .clip(CircleShape)
+                    .background(DarkSurfaceVariant)
+            )
+        }
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = "Info Guide",
+                    tint = CyanGlow,
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = "APP CONTROLS GUIDE",
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.2.sp
+                    ),
+                    color = TextPrimary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            InfoItemRow(
+                icon = Icons.Default.Vibration,
+                iconTint = CyanGlow,
+                title = "Haptic Vibration Toggle",
+                description = "Toggles tactile click vibration feedback when pressing buttons, changing modes, or adjusting sliders."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.FlashlightOn,
+                iconTint = CyanGlow,
+                title = "Standard Torch Mode",
+                description = "Ultra-bright camera LED flashlight. Supports hardware brightness level sliders on Android 13+ devices."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.GraphicEq,
+                iconTint = AmberGlow,
+                title = "Strobe Light Mode",
+                description = "Adjustable frequency strobe light (1 Hz to 20 Hz) with quick preset chips for signalling or visual effects."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.Sos,
+                iconTint = RedGlow,
+                title = "SOS Emergency Beacon",
+                description = "Flashes international Morse code SOS emergency signal (... --- ...) repeatedly for signalling emergencies."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.WbSunny,
+                iconTint = ScreenWarmYellow,
+                title = "Screen Soft Light",
+                description = "Uses your phone screen as a gentle soft light panel with custom colors and brightness adjustment."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.Timer,
+                iconTint = CyanGlow,
+                title = "Auto-Off Timer",
+                description = "Automatically turns off the flashlight after 1 min, 5 min, 10 min, or 15 min."
+            )
+
+            InfoItemRow(
+                icon = Icons.Default.PowerSettingsNew,
+                iconTint = CyanGlow,
+                title = "Quick Settings Tile",
+                description = "Toggle the flashlight directly from your phone's top status bar quick settings pull-down menu without opening the app."
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+fun InfoItemRow(
+    icon: ImageVector,
+    iconTint: Color,
+    title: String,
+    description: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(DarkBackground)
+                .border(1.dp, DarkSurfaceVariant, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = iconTint,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        Column {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = TextPrimary
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary
             )
         }
     }
