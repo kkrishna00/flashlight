@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -355,30 +356,11 @@ fun TopAppBarSection(
         }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // Battery Status Chip
-            Surface(
-                color = DarkSurface,
-                shape = RoundedCornerShape(20.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, DarkSurfaceVariant)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = if (isCharging) Icons.Default.BatteryChargingFull else Icons.Default.BatteryFull,
-                        contentDescription = "Battery",
-                        tint = if (batteryLevel < 20) RedGlow else CyanGlow,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "$batteryLevel%",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextPrimary
-                    )
-                }
-            }
+            // Progressive Battery Status Chip
+            ProgressiveBatteryChip(
+                batteryLevel = batteryLevel,
+                isCharging = isCharging
+            )
 
             Spacer(modifier = Modifier.width(8.dp))
 
@@ -1158,7 +1140,77 @@ fun InfoItemRow(
 }
 
 @Composable
+fun ProgressiveBatteryChip(
+    batteryLevel: Int,
+    isCharging: Boolean
+) {
+    val levelFraction = (batteryLevel.coerceIn(0, 100) / 100f)
+
+    val fillColor = when {
+        isCharging -> CyanGlow
+        batteryLevel < 20 -> RedGlow
+        batteryLevel < 50 -> AmberGlow
+        else -> CyanGlow
+    }
+
+    Surface(
+        color = DarkSurface,
+        shape = RoundedCornerShape(20.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, DarkSurfaceVariant)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Progressive Capsule Battery Fill Bar
+            Box(
+                modifier = Modifier
+                    .width(26.dp)
+                    .height(13.dp)
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(DarkBackground)
+                    .border(1.dp, fillColor.copy(alpha = 0.6f), RoundedCornerShape(4.dp))
+                    .padding(1.5.dp),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(levelFraction)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(fillColor)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(6.dp))
+
+            if (isCharging) {
+                Icon(
+                    imageVector = Icons.Default.BatteryChargingFull,
+                    contentDescription = "Charging",
+                    tint = CyanGlow,
+                    modifier = Modifier.size(15.dp)
+                )
+                Spacer(modifier = Modifier.width(2.dp))
+            }
+
+            Text(
+                text = "$batteryLevel%",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = TextPrimary
+            )
+        }
+    }
+}
+
+@Composable
 fun BannerAdView(modifier: Modifier = Modifier) {
+    val adUnitId = if (com.stringsAttached.flashlight.BuildConfig.DEBUG) {
+        "ca-app-pub-3940256099942544/6300978111" // Google Official AdMob Test Unit ID for 100% test fill
+    } else {
+        "ca-app-pub-5063249550068137/8209550203" // Real Production Ad Unit ID
+    }
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -1171,7 +1223,16 @@ fun BannerAdView(modifier: Modifier = Modifier) {
             factory = { context ->
                 AdView(context).apply {
                     setAdSize(AdSize.BANNER)
-                    adUnitId = "ca-app-pub-5063249550068137/8209550203"
+                    setAdUnitId(adUnitId)
+                    adListener = object : com.google.android.gms.ads.AdListener() {
+                        override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
+                            android.util.Log.e("AdMob", "Banner Ad failed to load: ${error.message} (code ${error.code})")
+                        }
+
+                        override fun onAdLoaded() {
+                            android.util.Log.d("AdMob", "Banner Ad loaded successfully!")
+                        }
+                    }
                     loadAd(AdRequest.Builder().build())
                 }
             }
